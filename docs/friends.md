@@ -34,6 +34,12 @@ groups:
         desc: 纸鹿至麓不知路，支炉制露不止漉
         link: https://blog.zhilu.site/
         avatar: https://www.zhilu.cyou/api/avatar.png
+      - name: Innei
+        desc: >-
+          Innei's personal blog on frontend and full-stack development —
+          TypeScript, React, Next.js, AI engineering, indie hacking, travel and life.
+        link: https://innei.in/
+        avatar: https://avatars.githubusercontent.com/u/41265413?v=5
   - title: 项目
     list:
       - name: QA瓜田

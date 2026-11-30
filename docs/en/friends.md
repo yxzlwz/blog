@@ -16,6 +16,12 @@ groups:
         desc: 求知若饥,虚心若愚
         link: https://nickxu.me/
         avatar: https://nickxu.me/static/icon.png
+      - name: Innei
+        desc: >-
+          Innei's personal blog on frontend and full-stack development —
+          TypeScript, React, Next.js, AI engineering, indie hacking, travel and life.
+        link: https://innei.in/
+        avatar: https://avatars.githubusercontent.com/u/41265413?v=5
   - title: Projects
     list:
       - name: QA瓜田
