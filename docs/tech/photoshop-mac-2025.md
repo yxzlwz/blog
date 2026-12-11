@@ -2,6 +2,7 @@
 title: Mac OS 安装 Photoshop 2025 完整版教程（可连接国际互联网）
 createTime: 2025/11/15 19:58:21
 permalink: /article/2eb4u0gf/
+draft: true
 ---
 
 本文同样适用于其他 Adobe 软件的安装。
