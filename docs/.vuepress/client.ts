@@ -50,8 +50,23 @@ const updateYiyan = () => {
   }
 };
 
+const getLocale = (path: string) => (/^\/en(\/|$)/.test(path) ? 'en' : 'zh');
+
 export default defineClientConfig({
-  enhance({ app }) {
+  enhance({ app, router }) {
+    // 记住用户手动切换的语言，供 config.ts 中的首页跳转脚本读取
+    router.afterEach((to, from) => {
+      // 首次加载（from 无匹配路由）不算手动切换
+      if (typeof window === 'undefined' || !from.matched.length) return;
+      const locale = getLocale(to.path);
+      if (locale === getLocale(from.path)) return;
+      try {
+        localStorage.setItem('preferred-locale', locale);
+      } catch {
+        // 存储不可用时忽略
+      }
+    });
+
     // built-in components
     // app.component('RepoCard', RepoCard)
     // app.component('NpmBadge', NpmBadge)

@@ -3,6 +3,19 @@ import { defineUserConfig } from 'vuepress';
 import { plumeTheme } from 'vuepress-theme-plume';
 import { googleAnalyticsPlugin } from '@vuepress/plugin-google-analytics';
 
+// 访问根路径 `/` 时，按「手动选择 > 浏览器语言」决定是否跳转到英文首页；
+// 浏览器语言列表中只要包含中文就留在中文首页。
+// 内联在 head 中，在页面渲染前执行以避免闪烁；跳过爬虫，以免影响中文首页收录。
+// `preferred-locale` 由 client.ts 在用户切换语言时写入。
+const localeRedirectScript = `(function () {
+  if (location.pathname !== '/') return;
+  if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+  var locale = null;
+  try { locale = localStorage.getItem('preferred-locale'); } catch (e) {}
+  if (!locale) locale = /(^|,)zh\\b/i.test(navigator.languages || navigator.language || 'zh') ? 'zh' : 'en';
+  if (locale === 'en') location.replace('/en/' + location.search + location.hash);
+})();`;
+
 export default defineUserConfig({
   base: '/',
   lang: 'zh-CN',
@@ -19,7 +32,10 @@ export default defineUserConfig({
     },
   },
 
-  head: [['link', { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' }]],
+  head: [
+    ['script', {}, localeRedirectScript],
+    ['link', { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' }],
+  ],
 
   bundler: viteBundler({
     viteOptions: {
